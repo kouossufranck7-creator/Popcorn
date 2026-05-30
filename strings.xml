@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PopCorn</string>
+
+    <!--
+        asset_statements est utilisé par Android pour vérifier la propriété du domaine.
+        Remplace VOTRE_SHA256 par l'empreinte de ton keystore après l'avoir généré
+        (voir README.md — étape 3).
+    -->
+    <string name="asset_statements" translatable="false">
+        [{
+            \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+            \"target\": {
+                \"namespace\": \"android_app\",
+                \"package_name\": \"app.popcorn.twa\",
+                \"sha256_cert_fingerprints\": [\"VOTRE_SHA256_ICI\"]
+            }
+        }]
+    </string>
+</resources>

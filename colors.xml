@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Jaune signature PopCorn -->
+    <color name="colorPrimary">#F5C518</color>
+    <color name="colorPrimaryDark">#E8A800</color>
+    <!-- Fond noir de l'app -->
+    <color name="colorBackground">#0F0F0F</color>
+    <color name="colorAccent">#F5C518</color>
+</resources>

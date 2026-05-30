@@ -1,0 +1,75 @@
+name: Build PopCorn APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:   # Permet de lancer manuellement depuis GitHub
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build & Sign APK
+
+    steps:
+      # ── 1. Récupérer le code ──────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ── 2. Java 17 ───────────────────────────────────
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # ── 3. Cache Gradle ──────────────────────────────
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle*') }}
+
+      # ── 4. Rendre gradlew exécutable ─────────────────
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # ── 5. Build APK debug (sans keystore) ───────────
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      # ── 6. (Optionnel) Build Release signé ───────────
+      #    Décommenter quand tu as ajouté le keystore en secrets GitHub
+      #
+      # - name: Build Release APK
+      #   env:
+      #     KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      #     KEY_ALIAS:    ${{ secrets.KEY_ALIAS }}
+      #     KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      #     STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      #   run: |
+      #     echo "$KEYSTORE_B64" | base64 -d > keystore.jks
+      #     ./gradlew assembleRelease \
+      #       -Pandroid.injected.signing.store.file=$PWD/keystore.jks \
+      #       -Pandroid.injected.signing.store.password=$STORE_PASSWORD \
+      #       -Pandroid.injected.signing.key.alias=$KEY_ALIAS \
+      #       -Pandroid.injected.signing.key.password=$KEY_PASSWORD
+
+      # ── 7. Upload l'APK comme artefact téléchargeable ─
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: popcorn-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+      # ── 8. (Optionnel) Upload Release APK ────────────
+      # - name: Upload Release APK
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: popcorn-release
+      #     path: app/build/outputs/apk/release/app-release.apk
+      #     retention-days: 30

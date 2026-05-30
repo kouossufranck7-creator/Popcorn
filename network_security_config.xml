@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Autoriser uniquement le domaine Netlify de PopCorn -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">steady-starlight-abf391.netlify.app</domain>
+    </domain-config>
+
+    <!-- Autoriser Supabase (API + Storage) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">supabase.co</domain>
+        <domain includeSubdomains="true">supabase.com</domain>
+    </domain-config>
+
+    <!-- CDN (Lucide, Supabase JS) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">cdn.jsdelivr.net</domain>
+        <domain includeSubdomains="true">unpkg.com</domain>
+        <domain includeSubdomains="true">ui-avatars.com</domain>
+    </domain-config>
+</network-security-config>
